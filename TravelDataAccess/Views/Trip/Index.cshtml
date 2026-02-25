@@ -1,0 +1,29 @@
+﻿@model IEnumerable<TravelDataAccess.Models.Trip>
+
+<h2>Trip List</h2>
+<p><a asp-action="Create" class="btn btn-primary">Add New Trip</a></p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Destination</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Code</td>
+                <td>@item.Destination</td>
+                <td>@item.Price</td>
+                <td>@item.Status</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.TripId">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

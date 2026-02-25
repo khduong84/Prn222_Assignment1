@@ -1,0 +1,24 @@
+﻿@model IEnumerable<TravelDataAccess.Models.Booking>
+
+<h2>My Pending Bookings</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Trip</th>
+            <th>Booking Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Trip.Destination</td>
+                <td>@item.BookingDate.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <span class="badge bg-warning">@item.Status</span>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
